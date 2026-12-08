@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modpack Vault — Tier List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">✦</div><div><b>Modpack Vault</b><span>ваш архив сборок</span></div></div>
+      <nav>
+        <button class="nav-item active" data-view="packs">▦ <span>Все сборки</span></button>
+        <button class="nav-item" data-view="stats">◈ <span>Статистика</span></button>
+        <button class="nav-item" data-view="tier">★ <span>Тир-лист</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="primary wide" id="addPackBtn">＋ Добавить сборку</button>
+        <p>Данные хранятся в папке приложения.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">MINECRAFT · CO-OP ARCHIVE</div><h1 id="pageTitle">Все сборки</h1></div>
+        <div class="top-actions"><button class="ghost" id="exportBtn">Экспорт</button><label class="ghost file-label">Импорт<input type="file" id="importInput" accept="application/json" hidden></label></div>
+      </header>
+
+      <section id="packsView" class="view">
+        <div class="hero-row">
+          <div><h2>Ваши пройденные сборки</h2><p>Оценки Семёна и Сани, время игры и лучшие моменты в одном месте.</p></div>
+          <div class="summary-cards" id="summaryCards"></div>
+        </div>
+        <div class="toolbar"><input id="searchInput" class="search" placeholder="⌕  Поиск по сборкам..." /><select id="sortSelect"><option value="rating">По оценке</option><option value="name">По названию</option><option value="time">По времени</option><option value="newest">Сначала новые</option></select></div>
+        <div id="packGrid" class="pack-grid"></div>
+        <div id="emptyState" class="empty"><div class="empty-icon">◫</div><h3>Пока нет сборок</h3><p>Добавьте первую сборку и начните свою историю прохождений.</p><button class="primary" id="emptyAddBtn">Добавить сборку</button></div>
+      </section>
+
+      <section id="statsView" class="view hidden"><div class="stats-grid" id="statsGrid"></div></section>
+
+      <section id="tierView" class="view hidden">
+        <div class="tier-toolbar"><div><h2>Тир-лист сборок</h2><p>Сборки автоматически распределяются по общей средней оценке.</p></div><button class="primary" id="exportTierBtn">Экспортировать PNG</button></div>
+        <div id="tierBoard" class="tier-board"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="packDialog">
+    <form method="dialog" id="packForm" class="modal-card">
+      <div class="modal-head"><div><div class="eyebrow">СБОРКА</div><h2 id="modalTitle">Новая сборка</h2></div><button type="button" class="icon-btn" id="closeDialog">×</button></div>
+      <div class="form-grid">
+        <label>Название<input required name="name" placeholder="Например, Better MC" /></label>
+        <label>Версия / описание<input name="version" placeholder="1.21.4 · Fabric · 180 модов" /></label>
+        <label>Время Семёна (ч)<input type="number" min="0" step="0.1" name="semenTime" placeholder="0" /></label>
+        <label>Время Сани (ч)<input type="number" min="0" step="0.1" name="sanyaTime" placeholder="0" /></label>
+        <label>Статус<select name="status"><option value="queue">В очереди</option><option value="playing">Проходим</option><option value="completed">Прошли</option><option value="abandoned">Заброшено</option></select></label>
+        <label>Дата начала<input type="date" name="startDate" /></label>
+        <label>Дата окончания<input type="date" name="endDate" /></label>
+        <label class="full">Иконка сборки <input type="file" name="icon" accept="image/*" /></label>
+        <label class="full">Короткая заметка<textarea name="note" rows="3" placeholder="Что запомнилось, почему играли, особенности..." ></textarea></label>
+      </div>
+      <div class="ratings"><h3>Оценки по 5-балльной шкале</h3><div class="rating-cols"><div><b>Семён</b><div id="semenRatings"></div></div><div><b>Саня</b><div id="sanyaRatings"></div></div></div></div>
+      <div class="modal-actions"><button type="button" class="ghost" id="cancelBtn">Отмена</button><button class="primary" value="default">Сохранить</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="detailsDialog"><div class="details-card" id="detailsContent"></div></dialog>
+  <input type="file" id="shotsInput" accept="image/*" multiple hidden />
+  <dialog id="shotViewer" class="shot-viewer"><button type="button" class="shot-close" onclick="document.getElementById('shotViewer').close()">×</button><button type="button" class="shot-nav shot-prev" id="shotPrev" aria-label="Предыдущий скриншот">‹</button><img id="shotViewerImg" alt="Скриншот" /><button type="button" class="shot-nav shot-next" id="shotNext" aria-label="Следующий скриншот">›</button><div class="shot-counter" id="shotCounter">1 / 1</div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
